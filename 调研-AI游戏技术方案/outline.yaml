@@ -1,0 +1,347 @@
+topic: "AI原生游戏中LLM驱动的内容生成系统技术方案"
+time_range: "2025.01 - 2026.06"
+context: |
+  腾讯AI游戏大赛·AI原生赛道。项目《拾荒虫记》需要构建三大AI系统：
+  1. 道具合成系统（150道具×5维标签，80配方，20禁止清单）
+  2. 动态任务生成系统（基于玩家状态触发情景任务）
+  3. 活体基地情绪系统（5个人格参数动态变化）
+  技术栈：Python + DeepSeek V4 Pro API + Unity通信
+  核心诉求：方案前沿且务实，重视扩展性和后期修改兼容性
+
+items:
+  # ══════════════════════════════════════
+  # 一、检索增强生成（RAG）及变体
+  # 焦点：哪种RAG范式最适合"标签化道具知识库 + LLM合成"
+  # ══════════════════════════════════════
+  - id: 1
+    name: "GraphRAG (Microsoft)"
+    why: |
+      道具-标签-配方构成天然图结构（道具→标签→配方→合成结果），
+      GraphRAG用社区摘要做全局检索，可能比平铺向量检索更能捕捉标签间关联
+    search_terms:
+      - "GraphRAG Microsoft 2025 game application"
+      - "GraphRAG vs naive RAG benchmark"
+      - "microsoft/graphrag GitHub latest release"
+      - "GraphRAG knowledge graph game content"
+
+  - id: 2
+    name: "Contextual RAG (Anthropic)"
+    why: |
+      在embedding前为每个chunk注入上下文说明，解决"同一个标签在不同配方中含义不同"的问题。
+      比如[老旧]在金属道具中意味着生锈，在食物中意味着腐烂
+    search_terms:
+      - "Contextual Retrieval Anthropic 2025"
+      - "contextual RAG vs standard RAG comparison"
+      - "Anthropic contextual embeddings chunking"
+
+  - id: 3
+    name: "Corrective RAG (CRAG)"
+    why: |
+      检索后自我校验，对不相关的检索结果做修正或丢弃。
+      防止LLM被不相关配方误导生成离谱道具
+    search_terms:
+      - "Corrective RAG CRAG 2025 implementation"
+      - "CRAG self-reflective retrieval"
+      - "corrective retrieval augmented generation paper"
+
+  - id: 4
+    name: "Agentic RAG"
+    why: |
+      将RAG嵌入Agent循环：先检索→评估质量→决定是否需要二次检索或换策略。
+      适合合成系统中"部分匹配"场景：先找完全匹配的配方，没有再放宽标签条件检索
+    search_terms:
+      - "Agentic RAG 2025 2026 architecture"
+      - "agentic RAG multi-step retrieval LLM"
+      - "LlamaIndex agentic RAG"
+      - "LangGraph RAG agent"
+
+  - id: 5
+    name: "KG-RAG (Knowledge Graph + RAG 混合)"
+    why: |
+      知识图谱存储结构化关系（道具→标签、标签→配方），向量检索处理语义模糊查询。
+      可能是最适合道具合成的RAG范式——标签关系是结构化的，但合成创意是语义化的
+    search_terms:
+      - "KG-RAG knowledge graph retrieval augmented generation 2025"
+      - "Neo4j + RAG game knowledge base"
+      - "hybrid structured unstructured retrieval LLM"
+
+  - id: 6
+    name: "Self-RAG"
+    why: |
+      模型自己决定何时需要检索、评估检索质量、判断输出可靠性。
+      可以让LLM自己决定：这个材料组合需要参考已有配方还是自由创作
+    search_terms:
+      - "Self-RAG 2025 latest implementation"
+      - "self-reflective retrieval augmented generation"
+
+  - id: 7
+    name: "Late Interaction / ColBERT v2"
+    why: |
+      token级别的细粒度匹配，对多标签查询（如[金属][老旧][固定]）可能比单向量更精准
+    search_terms:
+      - "ColBERT v2 2025 Chinese support"
+      - "late interaction retrieval game content"
+      - "RAGatouille ColBERT Python"
+
+  # ══════════════════════════════════════
+  # 二、LLM驱动游戏机制的架构与案例
+  # 焦点：业界怎么把LLM嵌入游戏核心循环而非外挂聊天
+  # ══════════════════════════════════════
+  - id: 8
+    name: "Inworld AI"
+    why: |
+      商用NPC AI引擎，有完整的性格/情绪/记忆/目标系统架构，
+      对你的基地情绪系统和动态任务系统有直接参考价值
+    search_terms:
+      - "Inworld AI architecture 2025 2026"
+      - "Inworld AI emotion system NPC personality"
+      - "Inworld AI Unity integration SDK"
+      - "Inworld AI technical deep dive"
+
+  - id: 9
+    name: "NVIDIA ACE / Kairos"
+    why: |
+      NVIDIA的游戏AI角色引擎，2025年有重大更新，包含NPC行为树+LLM混合驱动
+    search_terms:
+      - "NVIDIA ACE Kairos 2025 2026 game AI"
+      - "NVIDIA ACE NPC behavior architecture"
+      - "NVIDIA digital human game integration"
+
+  - id: 10
+    name: "Convai"
+    why: |
+      游戏对话AI平台，直接支持Unity插件，有Character API和情绪参数
+    search_terms:
+      - "Convai game AI 2025 Unity plugin"
+      - "Convai character engine architecture"
+
+  - id: 11
+    name: "Hidden Door"
+    why: |
+      AI原生叙事RPG，LLM驱动全部剧情生成和世界反应，和你的"涌现式体验"理念最接近
+    search_terms:
+      - "Hidden Door AI RPG architecture 2025"
+      - "Hidden Door narrative AI engine technical"
+
+  - id: 12
+    name: "AI Dungeon / Latitude"
+    why: |
+      最早的LLM驱动游戏，经历了多年迭代，在内容安全和延迟优化上有成熟经验
+    search_terms:
+      - "AI Dungeon Latitude architecture 2025 evolution"
+      - "AI Dungeon content safety guardrails"
+
+  - id: 13
+    name: "VOYAGER / GITM / LLM Game Agents"
+    why: |
+      LLM驱动Minecraft agent的学术研究，有完整的任务分解→执行→反思循环，
+      对你的动态任务系统有架构参考价值
+    search_terms:
+      - "VOYAGER Minecraft LLM agent 2025"
+      - "Ghost in the Minecraft GITM"
+      - "LLM game agent task decomposition 2025"
+
+  - id: 14
+    name: "腾讯AI游戏大赛2024获奖作品"
+    why: |
+      直接竞品和评委口味参考，了解去年什么技术方案获奖
+    search_terms:
+      - "腾讯游戏创作大赛 2024 获奖 AI原生"
+      - "腾讯AI游戏大赛 2024 技术方案"
+      - "GWB腾讯游戏创意大赛 AI赛道 2024"
+      - "腾讯游戏创作大赛2025 赛题 要求"
+
+  - id: 15
+    name: "其他AI原生游戏案例 (2025-2026)"
+    why: |
+      搜集最新发布的AI原生游戏，了解行业趋势
+    search_terms:
+      - "AI native game 2025 2026 released"
+      - "AI驱动游戏 2025 新作 技术"
+      - "procedural content generation LLM game 2025"
+      - "Steam AI game 2025 2026"
+
+  # ══════════════════════════════════════
+  # 三、结构化输出与约束生成
+  # 焦点：保证LLM输出符合游戏规则（JSON格式、禁止清单、标签约束）
+  # ══════════════════════════════════════
+  - id: 16
+    name: "DSPy (Stanford)"
+    why: |
+      将LLM调用编程化：用Signature定义输入输出schema，Optimizer自动调优prompt。
+      可能取代手写prompt engineering，让合成系统更可维护
+    search_terms:
+      - "DSPy Stanford 2025 2026 latest"
+      - "DSPy structured output game"
+      - "DSPy vs LangChain 2025"
+      - "DSPy DeepSeek integration"
+
+  - id: 17
+    name: "Outlines / Structured Generation"
+    why: |
+      在解码层面用CFG强制输出符合JSON schema，比后处理校验更可靠——
+      从根本上不可能生成不合规的输出
+    search_terms:
+      - "Outlines structured generation 2025 2026"
+      - "outlines-dev/outlines GitHub"
+      - "constrained decoding LLM JSON 2025"
+      - "structured generation vs post-validation"
+
+  - id: 18
+    name: "Instructor"
+    why: |
+      基于Pydantic的结构化LLM输出，支持自动重试和校验，Python生态最流行的方案之一
+    search_terms:
+      - "Instructor Python LLM 2025 2026 latest"
+      - "jxnl/instructor GitHub DeepSeek"
+      - "Instructor Pydantic structured output game"
+
+  - id: 19
+    name: "SGLang"
+    why: |
+      高性能结构化生成运行时，支持约束解码+RadixAttention，可能在延迟上有优势
+    search_terms:
+      - "SGLang 2025 2026 structured generation"
+      - "SGLang constrained decoding performance"
+
+  - id: 20
+    name: "LMQL / Guidance (Microsoft)"
+    why: |
+      LLM查询语言/模板控制流，可以在prompt中直接写约束条件和分支逻辑
+    search_terms:
+      - "LMQL 2025 latest features"
+      - "Microsoft Guidance LLM 2025 2026"
+      - "LMQL vs DSPy vs Instructor comparison"
+
+  # ══════════════════════════════════════
+  # 四、延迟优化与缓存策略
+  # 焦点：游戏场景LLM调用1-3秒延迟如何优化到可接受
+  # ══════════════════════════════════════
+  - id: 21
+    name: "GPTCache / 语义缓存"
+    why: |
+      相似query命中缓存避免重复调用，对合成系统（相同标签组合→相同结果）直接适用
+    search_terms:
+      - "GPTCache 2025 2026 latest"
+      - "LLM semantic caching game application"
+      - "zilliztech/gptcache GitHub"
+
+  - id: 22
+    name: "Prompt Caching (API原生)"
+    why: |
+      DeepSeek/Anthropic的原生前缀缓存，固定的system prompt只计费一次
+    search_terms:
+      - "DeepSeek V4 Pro prompt caching API 2026"
+      - "DeepSeek API context caching prefix"
+      - "LLM API prompt cache 对比 2025 2026"
+
+  - id: 23
+    name: "Speculative Decoding / 推测解码"
+    why: |
+      小模型草稿+大模型验证的加速推理，可能在DeepSeek部署上有用
+    search_terms:
+      - "speculative decoding 2025 2026 latest"
+      - "speculative decoding DeepSeek"
+      - "draft model verification game latency"
+
+  - id: 24
+    name: "异步预生成 + 预热池"
+    why: |
+      在游戏加载/玩家空闲时后台批量预生成合成结果，运行时命中预热池
+    search_terms:
+      - "LLM batch pre-generation game content 2025"
+      - "async content pipeline game AI"
+      - "predictive content generation game"
+
+  - id: 25
+    name: "边缘/本地小模型部署"
+    why: |
+      本地跑量化小模型做实时响应，云端大模型做质量增强。混合部署
+    search_terms:
+      - "local LLM game integration 2025 2026"
+      - "quantized model edge deployment game"
+      - "ollama game AI local inference"
+      - "DeepSeek 本地部署 量化 游戏"
+
+  # ══════════════════════════════════════
+  # 五、情感计算与NPC情绪系统
+  # 焦点：参数化人格/情绪模型 + LLM生成情感表达
+  # ══════════════════════════════════════
+  - id: 26
+    name: "PAD情绪模型"
+    why: |
+      Pleasure-Arousal-Dominance三维情感空间，可以把你的5个基地参数映射到这个框架
+    search_terms:
+      - "PAD emotion model game NPC 2025"
+      - "pleasure arousal dominance game character"
+
+  - id: 27
+    name: "OCC情绪模型"
+    why: |
+      基于认知评价的情绪分类，强调"事件→评价→情绪"的因果链，
+      和基地"收到道具→评估标签→产生情绪反应"的逻辑一致
+    search_terms:
+      - "OCC emotion model game implementation 2025"
+      - "OCC model computational implementation"
+
+  - id: 28
+    name: "OCEAN/Big Five + LLM人格模拟"
+    why: |
+      用五大人格特质参数控制LLM生成风格，最新研究在探索"人格参数→prompt→行为一致性"
+    search_terms:
+      - "Big Five personality LLM NPC 2025 2026"
+      - "OCEAN personality model LLM prompt"
+      - "LLM personality simulation game character"
+
+  - id: 29
+    name: "Dwarf Fortress性格系统"
+    why: |
+      游戏业界最复杂的NPC人格系统（50+参数），你的5参数基地系统可以参考其简化版
+    search_terms:
+      - "Dwarf Fortress personality system analysis"
+      - "Dwarf Fortress emotion simulation design"
+
+  - id: 30
+    name: "LLM-driven Emotion Simulation (最新)"
+    why: |
+      2025-2026年用LLM直接模拟情绪状态转换的最新学术和工业做法
+    search_terms:
+      - "LLM emotion simulation NPC 2025 2026"
+      - "large language model affective computing game"
+      - "emotional NPC LLM state machine 2025"
+
+  # ══════════════════════════════════════
+  # 六、Agent框架与LLM编排
+  # 焦点：用什么框架组织三个AI系统的调用链
+  # ══════════════════════════════════════
+  - id: 31
+    name: "LangGraph"
+    why: |
+      基于图的Agent编排，支持状态机、条件分支、循环。
+      适合你的多层决策链（缓存→LLM→规则兜底）
+    search_terms:
+      - "LangGraph 2025 2026 latest features"
+      - "LangGraph game AI agent"
+      - "LangGraph state machine workflow"
+      - "LangGraph vs CrewAI vs AutoGen 2026"
+
+  - id: 32
+    name: "CrewAI"
+    why: |
+      多Agent协作框架，可以把合成/任务/基地分成不同Agent各司其职
+    search_terms:
+      - "CrewAI 2025 2026 latest"
+      - "CrewAI multi-agent game"
+
+  - id: 33
+    name: "Semantic Kernel (Microsoft)"
+    why: |
+      企业级AI编排，有成熟的plugin和memory系统，可能对"基地长期记忆"有参考
+    search_terms:
+      - "Semantic Kernel 2025 2026 Python"
+      - "Semantic Kernel game AI integration"
+
+execution:
+  batch_size: 5
+  items_per_agent: 3
+  output_dir: "./results"

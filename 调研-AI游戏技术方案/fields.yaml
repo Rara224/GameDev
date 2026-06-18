@@ -1,0 +1,94 @@
+# 字段定义 - 按决策优先级分层
+# 原则：你要做的决策是"选哪个技术来构建三大AI系统"
+# 所以字段围绕"能不能用、好不好用、值不值得用"展开
+
+# ════════════════════════════════════
+# 第一层：能不能用（必答，决定是否继续看）
+# ════════════════════════════════════
+core:
+  - name: what_it_is
+    description: "一句话说清楚这个技术是什么、解决什么问题"
+    detail_level: 极简
+
+  - name: how_it_works
+    description: "核心机制/架构原理。用流程图或伪代码级别说清楚数据流"
+    detail_level: 详细
+
+  - name: maps_to_our_systems
+    description: |
+      【最关键字段】这个技术具体怎么映射到我们的三个系统：
+      - 合成系统：能做什么？替代哪个环节？
+      - 任务系统：能做什么？替代哪个环节？
+      - 基地情绪：能做什么？替代哪个环节？
+      不相关的系统写"不适用"，不要硬凑
+    detail_level: 详细
+
+  - name: deepseek_compatible
+    description: "是否支持DeepSeek V4 Pro API？有无已知兼容性问题？"
+    detail_level: 简要
+
+# ════════════════════════════════════
+# 第二层：好不好用（重要，影响技术选型）
+# ════════════════════════════════════
+practical:
+  - name: python_maturity
+    description: "Python SDK/库的成熟度：有无官方包、star数、最近更新、文档质量"
+    detail_level: 简要
+
+  - name: latency_impact
+    description: |
+      对响应延迟的影响（对游戏体验至关重要）：
+      - 增加多少ms？
+      - 是否支持流式/异步？
+      - 有无游戏场景的延迟优化案例？
+    detail_level: 详细
+
+  - name: extensibility
+    description: |
+      【用户强调的关注点】扩展性和后期修改兼容性：
+      - 新增道具/配方时需要改什么？（改代码 vs 改配置 vs 自动适应）
+      - 修改标签体系时的影响面
+      - 数据量从150→500→2000道具时的表现
+    detail_level: 详细
+
+  - name: implementation_effort
+    description: |
+      落地成本估算：
+      - 从零到可演示demo需要多少天？（参考DDL：合成6.14，任务6.21）
+      - 需要哪些额外依赖/基础设施？（向量DB？GPU？）
+      - 学习曲线对有ML背景但无游戏经验的开发者
+    detail_level: 详细
+
+# ════════════════════════════════════
+# 第三层：值不值得用（加分项，影响最终决策）
+# ════════════════════════════════════
+value:
+  - name: competition_edge
+    description: |
+      对腾讯AI赛道评委的吸引力：
+      - 技术新颖度（是否2025-2026前沿）
+      - 是否体现"AI作为核心机制驱动游戏进程"
+      - 写进技术文档是否加分
+    detail_level: 简要
+
+  - name: failure_mode
+    description: |
+      失败场景和降级策略：
+      - 这个技术挂了/效果差时，系统怎么兜底？
+      - 最坏情况下的玩家体验
+    detail_level: 简要
+
+  - name: real_world_evidence
+    description: "有无实际游戏/产品使用此技术的案例？效果如何？"
+    detail_level: 简要
+
+# ════════════════════════════════════
+# uncertain（保留字段，调研过程中发现再补充）
+# ════════════════════════════════════
+uncertain:
+  - name: cost_estimate
+    description: "API调用成本估算（按30分钟demo的调用量）"
+  - name: chinese_support
+    description: "中文道具名称/标签的处理能力（embedding、生成质量）"
+  - name: unity_bridge
+    description: "Python服务与Unity通信的最佳实践（2025-2026）"

@@ -1,0 +1,11 @@
+/Users/ra/Downloads/game/ScavengerBug.Logic/bin/Debug/net10.0/ScavengerBug.Logic.deps.json
+/Users/ra/Downloads/game/ScavengerBug.Logic/bin/Debug/net10.0/ScavengerBug.Logic.dll
+/Users/ra/Downloads/game/ScavengerBug.Logic/bin/Debug/net10.0/ScavengerBug.Logic.pdb
+/Users/ra/Downloads/game/ScavengerBug.Logic/obj/Debug/net10.0/ScavengerBug.Logic.GeneratedMSBuildEditorConfig.editorconfig
+/Users/ra/Downloads/game/ScavengerBug.Logic/obj/Debug/net10.0/ScavengerBug.Logic.AssemblyInfoInputs.cache
+/Users/ra/Downloads/game/ScavengerBug.Logic/obj/Debug/net10.0/ScavengerBug.Logic.AssemblyInfo.cs
+/Users/ra/Downloads/game/ScavengerBug.Logic/obj/Debug/net10.0/ScavengerBug.Logic.csproj.CoreCompileInputs.cache
+/Users/ra/Downloads/game/ScavengerBug.Logic/obj/Debug/net10.0/ScavengerBug.Logic.dll
+/Users/ra/Downloads/game/ScavengerBug.Logic/obj/Debug/net10.0/refint/ScavengerBug.Logic.dll
+/Users/ra/Downloads/game/ScavengerBug.Logic/obj/Debug/net10.0/ScavengerBug.Logic.pdb
+/Users/ra/Downloads/game/ScavengerBug.Logic/obj/Debug/net10.0/ref/ScavengerBug.Logic.dll

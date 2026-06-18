@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "ScavengerBug.Sim/1.0.0": {
+        "dependencies": {
+          "ScavengerBug.Logic": "1.0.0"
+        },
+        "runtime": {
+          "ScavengerBug.Sim.dll": {}
+        }
+      },
+      "ScavengerBug.Logic/1.0.0": {
+        "runtime": {
+          "ScavengerBug.Logic.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "ScavengerBug.Sim/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ScavengerBug.Logic/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

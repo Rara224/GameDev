@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "current": {
+    "type": "PersonalityState",
+    "rigor": 0.7,
+    "creativity": 1,
+    "risk_tolerance": 0.4
+  },
+  "intent": "optimize",
+  "strategy": "steady",
+  "updated_at": "2026-05-25T12:22:02.461Z"
+}

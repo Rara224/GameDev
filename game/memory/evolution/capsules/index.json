@@ -1,0 +1,22 @@
+{
+  "success-stable_success_plateau.md": {
+    "kind": "success",
+    "signals": [
+      "stable_success_plateau"
+    ],
+    "count": 7,
+    "avgScore": 0.8,
+    "lastSeen": "2026-05-25T12:21:59.452Z",
+    "updatedAt": "2026-05-25T12:22:02.464Z"
+  },
+  "failure-log_error.md": {
+    "kind": "failure",
+    "signals": [
+      "log_error"
+    ],
+    "count": 5,
+    "avgScore": 0.3,
+    "lastSeen": "2026-05-25T12:07:05.179Z",
+    "updatedAt": "2026-05-25T12:22:02.464Z"
+  }
+}
