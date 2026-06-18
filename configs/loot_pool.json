@@ -1,0 +1,134 @@
+{
+  "items": [
+    {
+      "item_id": "item_001",
+      "item_name": "生锈螺丝",
+      "rarity": "普通",
+      "weight": 10,
+      "tags": {
+        "material": "金属",
+        "state": "老旧",
+        "function": "固定",
+        "danger": "尖锐",
+        "sensory": "铁锈味"
+      }
+    },
+    {
+      "item_id": "item_002",
+      "item_name": "破塑料片",
+      "rarity": "普通",
+      "weight": 10,
+      "tags": {
+        "material": "塑料",
+        "state": "破损",
+        "function": "遮挡",
+        "danger": "安全",
+        "sensory": "无味"
+      }
+    },
+    {
+      "item_id": "item_003",
+      "item_name": "脏布条",
+      "rarity": "普通",
+      "weight": 8,
+      "tags": {
+        "material": "布料",
+        "state": "受潮",
+        "function": "包裹",
+        "danger": "安全",
+        "sensory": "霉味"
+      }
+    },
+    {
+      "item_id": "item_004",
+      "item_name": "漏液电池",
+      "rarity": "普通",
+      "weight": 6,
+      "tags": {
+        "material": "电子物品",
+        "state": "漏液",
+        "function": "导电",
+        "danger": "腐蚀",
+        "sensory": "刺鼻味"
+      }
+    },
+    {
+      "item_id": "item_005",
+      "item_name": "弯曲弹簧",
+      "rarity": "稀有",
+      "weight": 5,
+      "tags": {
+        "material": "金属",
+        "state": "破损",
+        "function": "弹性",
+        "danger": "安全",
+        "sensory": "油味"
+      }
+    },
+    {
+      "item_id": "item_006",
+      "item_name": "完好齿轮",
+      "rarity": "稀有",
+      "weight": 4,
+      "tags": {
+        "material": "金属",
+        "state": "完好",
+        "function": "传动",
+        "danger": "安全",
+        "sensory": "油味"
+      }
+    },
+    {
+      "item_id": "item_007",
+      "item_name": "微型电路板",
+      "rarity": "稀有",
+      "weight": 3,
+      "tags": {
+        "material": "电子物品",
+        "state": "老旧",
+        "function": "导电",
+        "danger": "安全",
+        "sensory": "焦味"
+      }
+    },
+    {
+      "item_id": "item_008",
+      "item_name": "发光晶体碎片",
+      "rarity": "独特",
+      "weight": 3,
+      "tags": {
+        "material": "矿物",
+        "state": "完好",
+        "function": "发光",
+        "danger": "安全",
+        "sensory": "温热感"
+      }
+    },
+    {
+      "item_id": "item_009",
+      "item_name": "会震动的纽扣",
+      "rarity": "独特",
+      "weight": 2,
+      "tags": {
+        "material": "金属",
+        "state": "老旧",
+        "function": "震动",
+        "danger": "安全",
+        "sensory": "嗡鸣声"
+      }
+    },
+    {
+      "item_id": "item_010",
+      "item_name": "橡胶软管段",
+      "rarity": "普通",
+      "weight": 8,
+      "tags": {
+        "material": "橡胶",
+        "state": "老旧",
+        "function": "连接",
+        "danger": "安全",
+        "sensory": "胶味"
+      }
+    }
+  ]
+}
